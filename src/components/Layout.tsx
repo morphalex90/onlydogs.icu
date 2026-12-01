@@ -1,7 +1,7 @@
+import type { ReactNode } from 'react'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { Category } from '@/types'
-import { ReactNode } from 'react'
+import type { Category } from '@/types'
 
 export default function Layout({ children, categories = [] }: { children: ReactNode; categories?: Category[] }) {
     return (

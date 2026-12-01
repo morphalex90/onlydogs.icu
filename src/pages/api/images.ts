@@ -1,6 +1,6 @@
-import { getImages } from '@/lib/dogapi'
-import { DogImage } from '@/types'
 import type { NextApiRequest, NextApiResponse } from 'next'
+import { getImages } from '@/lib/dogapi'
+import type { DogImage } from '@/types'
 
 /**
  * Server-side proxy for the dog API so the key never reaches the browser.

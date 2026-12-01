@@ -1,6 +1,6 @@
+import Link from 'next/link'
 import ThemeControl from '@/components/ThemeControl'
 import { SITE_NAME } from '@/lib/site'
-import Link from 'next/link'
 
 export default function Footer() {
     return (

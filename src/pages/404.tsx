@@ -1,6 +1,6 @@
+import Link from 'next/link'
 import Layout from '@/components/Layout'
 import Seo from '@/components/Seo'
-import Link from 'next/link'
 
 export default function Page404() {
     return (

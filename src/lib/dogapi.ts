@@ -1,4 +1,4 @@
-import { BreedType, Category, DogImage } from '@/types'
+import type { BreedType, Category, DogImage } from '@/types'
 
 const API_BASE = 'https://api.thedogapi.com/v1'
 

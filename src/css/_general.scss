@@ -104,9 +104,11 @@ li:not([class]) a,
     *,
     ::before,
     ::after {
+        /* biome-ignore-start lint/complexity/noImportantStyles: reduced-motion override must beat every component style */
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+        /* biome-ignore-end lint/complexity/noImportantStyles: reduced-motion override must beat every component style */
     }
 }
 
