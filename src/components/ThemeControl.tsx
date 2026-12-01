@@ -1,5 +1,5 @@
-import { DEFAULT_THEME, isThemeId, THEME_STORAGE_KEY, ThemeId, THEMES } from '@/lib/theme'
 import { useEffect, useState } from 'react'
+import { DEFAULT_THEME, isThemeId, THEME_STORAGE_KEY, THEMES, type ThemeId } from '@/lib/theme'
 
 /**
  * Colour picker for WCAG 1.4.8. Native radios in a fieldset: arrow keys, labels

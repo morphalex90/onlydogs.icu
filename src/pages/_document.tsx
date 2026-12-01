@@ -1,12 +1,13 @@
+import { Head, Html, Main, NextScript } from 'next/document'
 import { AD_LOADER_SCRIPT } from '@/lib/ads'
 import { THEME_BOOTSTRAP_SCRIPT } from '@/lib/theme'
-import { Head, Html, Main, NextScript } from 'next/document'
 
 export default function Document() {
     return (
         <Html lang="en">
             <Head>
                 {/* Applies a stored colour choice before first paint (WCAG 1.4.8). */}
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script from our own constant */}
                 <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
                 {/* Vector first: modern browsers take icon.svg and ignore the rasters below. */}
                 <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -41,6 +42,7 @@ export default function Document() {
                 <noscript>OnlyDogs works without JavaScript. The first batch of photos is already on the page.</noscript>
                 <Main />
                 <NextScript />
+                {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static inline script from our own constant */}
                 <script dangerouslySetInnerHTML={{ __html: AD_LOADER_SCRIPT }} />
             </body>
         </Html>

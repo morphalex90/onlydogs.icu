@@ -1,7 +1,7 @@
-import { humanize } from '@/lib/dogapi'
-import { Category } from '@/types'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { humanize } from '@/lib/dogapi'
+import type { Category } from '@/types'
 
 export default function Header({ categories = [] }: { categories?: Category[] }) {
     const router = useRouter()

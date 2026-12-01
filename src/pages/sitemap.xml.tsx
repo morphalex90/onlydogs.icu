@@ -1,6 +1,6 @@
+import type { GetServerSideProps } from 'next'
 import { getBreeds, getCategories, slugify } from '@/lib/dogapi'
 import { SITE_URL } from '@/lib/site'
-import { GetServerSideProps } from 'next'
 
 function url(path: string, priority: string, changefreq: string) {
     return `<url><loc>${SITE_URL}${path}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`

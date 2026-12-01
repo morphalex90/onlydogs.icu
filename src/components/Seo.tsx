@@ -1,5 +1,5 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import Head from 'next/head'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 
 type Props = {
     title: string
@@ -36,7 +36,13 @@ export default function Seo({ title, description = SITE_DESCRIPTION, path = '/',
             {image && <meta name="twitter:image" content={image} />}
 
             {jsonLd.map((block, index) => (
-                <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(block) }} />
+                <script
+                    // biome-ignore lint/suspicious/noArrayIndexKey: static list, order never changes
+                    key={index}
+                    type="application/ld+json"
+                    // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD must be inlined; "<" is escaped so data cannot close the tag
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(block).replace(/</g, '\\u003c') }}
+                />
             ))}
         </Head>
     )

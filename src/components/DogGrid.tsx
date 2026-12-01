@@ -1,7 +1,7 @@
-import EmptyState from '@/components/EmptyState'
-import { DogImage } from '@/types'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import EmptyState from '@/components/EmptyState'
+import type { DogImage } from '@/types'
 
 type Props = {
     initialImages: DogImage[]
@@ -34,9 +34,9 @@ export default function DogGrid({ initialImages, category = null, breed = null, 
             const data: DogImage[] = await res.json()
 
             setImages((current) => {
-                if (mode === 'replace') return data
-                const seen = new Set(current.map((image) => image.id))
-                return [...current, ...data.filter((image) => !seen.has(image.id))]
+                const seen = new Set(mode === 'replace' ? [] : current.map((image) => image.id))
+                const fresh = data.filter((image) => !seen.has(image.id) && seen.add(image.id))
+                return mode === 'replace' ? fresh : [...current, ...fresh]
             })
             setStatus('idle')
         } catch {
@@ -71,7 +71,7 @@ export default function DogGrid({ initialImages, category = null, breed = null, 
         <div className="grid">
             <div className="grid__masonry" aria-busy={status === 'loading'}>
                 {images.map((image, index) => (
-                    <figure className="dog-card" key={`${image.id}-${index}`}>
+                    <figure className="dog-card" key={image.id}>
                         <Image
                             className="dog-card__image"
                             src={image.url}

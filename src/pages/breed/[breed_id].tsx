@@ -1,11 +1,11 @@
+import type { GetStaticPaths, GetStaticProps } from 'next'
+import Link from 'next/link'
 import DogGrid from '@/components/DogGrid'
 import Layout from '@/components/Layout'
 import Seo from '@/components/Seo'
 import { getBreeds, getCategories, getImages, slugify } from '@/lib/dogapi'
 import { REVALIDATE, SITE_NAME, SITE_URL } from '@/lib/site'
-import { BreedType, Category, DogImage } from '@/types'
-import { GetStaticPaths, GetStaticProps } from 'next'
-import Link from 'next/link'
+import type { BreedType, Category, DogImage } from '@/types'
 
 type Props = {
     breed: BreedType

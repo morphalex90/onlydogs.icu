@@ -1,11 +1,11 @@
+import type { GetStaticProps } from 'next'
+import Link from 'next/link'
 import EmptyState from '@/components/EmptyState'
 import Layout from '@/components/Layout'
 import Seo from '@/components/Seo'
 import { getBreeds, getCategories, slugify } from '@/lib/dogapi'
 import { REVALIDATE, SITE_NAME, SITE_URL } from '@/lib/site'
-import { BreedType, Category } from '@/types'
-import { GetStaticProps } from 'next'
-import Link from 'next/link'
+import type { BreedType, Category } from '@/types'
 
 type Props = { breeds: BreedType[]; categories: Category[] }
 
@@ -58,7 +58,7 @@ export default function BreedsPage({ breeds, categories }: Props) {
                         <nav className="alpha-nav" aria-label="Jump to letter">
                             {letters.map((letter) => (
                                 <a key={letter} href={`#letter-${letter}`} aria-label={`Jump to breeds starting with ${letter}`}>
-                                    <span aria-hidden="true">{letter}</span>
+                                    {letter}
                                 </a>
                             ))}
                         </nav>
